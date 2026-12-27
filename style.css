@@ -111,3 +111,9 @@ nav{clip-path:inset(0 47px 0 0)}
  .brand{flex-direction:column;align-items:flex-start;gap:0}
  #visits{border:0;padding:0;font-size:11px}
 }
+
+.shelf{background:#0c1110;border-top:1px solid #ffffff20;color:#c2c9c5}
+.shelf .wrap{display:flex;gap:32px}
+.shelf a{font-size:15px;line-height:46px;text-decoration:none;color:inherit;border-bottom:2px solid transparent}
+.shelf a:hover,.shelf a[aria-current]{color:#b1f65a;border-color:currentColor}
+.shelf sup{font-size:10px;color:#111;background:#b1f65a;border-radius:3px;padding:1px 4px}

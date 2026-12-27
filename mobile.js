@@ -22,7 +22,7 @@
 
 ;(async function countVisit(){
  const label=document.getElementById('visits')
- if(!label || location.hostname!=='yueji.spinor4d.com'){
+ if(!label || !['yueji.spinor4d.com','yueji-spinor4d.netlify.app'].includes(location.hostname)){
   if(label)label.hidden=true
   return
  }
@@ -33,7 +33,7 @@
  try{
   const response=await fetch('https://cdn.busuanzi.cc/api.php',{
    method:'POST',credentials:'omit',referrerPolicy:'origin',cache:'no-store',
-   body:JSON.stringify({url:location.origin+'/',referrer:''}),signal:controller.signal
+   body:JSON.stringify({url:'https://yueji.spinor4d.com/',referrer:''}),signal:controller.signal
   })
   if(!response.ok)throw new Error()
   const total=Number((await response.json()).busuanzi_site_pv)
