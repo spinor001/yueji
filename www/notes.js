@@ -6,7 +6,7 @@ editor.id='editor'
 editor.innerHTML='<h2>写笔记</h2><div class="muted"></div><blockquote></blockquote><textarea placeholder="这段话让你想到什么？" aria-label="笔记内容"></textarea><div class="row"><button class="cancel">取消</button><button class="start">保存笔记</button></div>'
 document.body.append(clipBar,editor)
 const draft=editor.querySelector('textarea')
-let view,segments=[],pending,editing,returnTo,clips=JSON.parse(localStorage.wittClips||'[]')
+let view,segments=[],pending,editing,returnTo,clips=JSON.parse(localStorage[document.body.dataset.clips||"wittClips"]||'[]')
 function bindNotes(t){
  view=t;clipBar.hidden=true;pending=null
  const walker=document.createTreeWalker($('article'),NodeFilter.SHOW_TEXT)
@@ -81,7 +81,7 @@ function saveClip(c){
  editor.close();clipBar.hidden=true;getSelection().removeAllRanges()
 }
 function persist(next){
- localStorage.wittClips=JSON.stringify(next);clips=next
+ localStorage[document.body.dataset.clips||"wittClips"]=JSON.stringify(next);clips=next
  highlightClips()
  if(view===4)listClips()
 }
