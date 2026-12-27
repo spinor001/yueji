@@ -1,10 +1,10 @@
 # 悦己
 
-网页版收录《思维机器》和[《亿万负翁》](https://yueji-spinor4d.netlify.app/wework.html)。后者为序言和 24 章公开资料导读，含 AI 与具身智能对照、巡检测算和独立笔记。来源与资料边界见书内「来源」。
+网页版收录《思维机器》和[《亿万负翁》](https://yueji.spinor4d.com/wework.html)。后者为序言和 24 章公开资料导读，含 AI 与具身智能对照、巡检测算和独立笔记。来源与资料边界见书内「来源」。
 
 现有 v1.0.0 安装包为《思维机器》单书版，收录全书总结、引言与 23 章解析、黄仁勋的人生与财富曲线、英伟达发展历程和管理战略。支持连续阅读、搜索、收藏、划线、批注与 Markdown 导出。
 
-**[下载 Android 安装包](https://github.com/spinor001/yueji/releases/download/v1.0.0/ThinkingMachine.apk)**　·　**[打开手机网页版](https://yueji-spinor4d.netlify.app/)**　·　[查看发布记录](https://github.com/spinor001/yueji/releases)
+**[下载 Android 安装包](https://github.com/spinor001/yueji/releases/download/v1.0.0/ThinkingMachine.apk)**　·　**[打开手机网页版](https://yueji.spinor4d.com/)**　·　[查看发布记录](https://github.com/spinor001/yueji/releases)
 
 Android 和网页版的图标名称为「思维机器」，苹果原生工程的显示名称为「悦己」。
 
@@ -18,13 +18,13 @@ Android 和网页版的图标名称为「思维机器」，苹果原生工程的
 2. 下载完成后，从「文件」的「下载」目录打开 APK。若系统提示安装权限，确认来源后按系统提示允许本次使用的浏览器或文件管理器安装，完成后可关闭该权限。
 3. 点击「安装」，完成后打开「思维机器」。内容已内置，首次打开即可离线阅读。
 
-如果设备不允许安装 APK，可用 Chrome 打开[公开网站](https://yueji-spinor4d.netlify.app/)，点击「安装应用」或从浏览器菜单选择「安装应用」「添加到主屏幕」。
+如果设备不允许安装 APK，可用 Chrome 打开[公开网站](https://yueji.spinor4d.com/)，点击「安装应用」或从浏览器菜单选择「安装应用」「添加到主屏幕」。
 
 ### iPhone 和 iPad
 
 **直接使用** · 通过 Safari 安装网页应用（PWA），无需下载 ZIP。
 
-1. 用 **Safari** 打开[悦己在线版](https://yueji-spinor4d.netlify.app/)。如果在微信等应用内打开，请先切换到 Safari。
+1. 用 **Safari** 打开[悦己在线版](https://yueji.spinor4d.com/)。如果在微信等应用内打开，请先切换到 Safari。
 2. 轻点「分享」，选择「添加到主屏幕」。如有「作为网页 App 打开」选项，请保持开启，然后点「添加」。
 3. 回到主屏幕，联网启动「思维机器」让资源完成缓存。首次离线使用前，可断网重新打开确认。系统清理缓存后需再次联网加载。
 
@@ -36,7 +36,7 @@ Android 和网页版的图标名称为「思维机器」，苹果原生工程的
 
 ### 其他设备
 
-在浏览器中打开[在线版](https://yueji-spinor4d.netlify.app/)。浏览器支持安装时可通过菜单安装，否则可以直接在线阅读。外部参考链接需要网络连接。
+在浏览器中打开[在线版](https://yueji.spinor4d.com/)。浏览器支持安装时可通过菜单安装，否则可以直接在线阅读。外部参考链接需要网络连接。
 
 ## 阅读与备份
 
@@ -78,4 +78,4 @@ unset KEY_PASS
 
 ## 更新网页版
 
-在 www 目录提供静态服务即可预览。上线前将 Releases v1.0.0 的 ThinkingMachine.apk 放入 www 供原下载入口使用，在仓库根目录执行 `(cd www && sha256sum -c ../SHA256SUMS)` 核验。Netlify 发布目录为 www。更新离线资源时一并递增 www/sw.js 的缓存版本。
+在 www 目录提供静态服务即可预览。上线前将 Releases v1.0.0 的 ThinkingMachine.apk 放入 www 供原下载入口使用，在仓库根目录执行 `(cd www && sha256sum -c ../SHA256SUMS)` 核验。GitHub Pages 从 gh-pages 分支根目录发布。同步 www 内容时保留 CNAME、.nojekyll、ThinkingMachine.apk 和 SHA256SUMS。更新离线资源时一并递增 www/sw.js 的缓存版本。
