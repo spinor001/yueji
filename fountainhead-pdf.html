@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1110">
+<title>源泉 · 原书 PDF · 体验此生</title>
+<link rel="icon" href="icon192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fountainhead-pdf.css">
+</head>
+<body>
+<header>
+ <a id="return" href="fountainhead.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4Q8 3 12 6Q16 3 21 4V20Q16 19 12 21Q8 19 3 20ZM12 6V21"/></svg>返回精读</a>
+ <div class="title"><strong>源泉</strong><span>安·兰德</span></div>
+ <div class="options"><a id="native" href="books/fountainhead.pdf" target="_blank" rel="noopener">打开原件</a><a id="save" href="books/fountainhead.pdf" download="源泉.pdf">下载 PDF</a></div>
+</header>
+<div class="controls">
+ <div class="select"><select id="chapter" aria-label="章节目录"><option>封面</option></select></div>
+ <div class="zoom">
+   <button id="out" aria-label="缩小" title="缩小">−</button>
+   <button id="fit" title="切换整页和适应页宽">适应页宽</button>
+   <button id="in" aria-label="放大" title="放大">＋</button>
+ </div>
+</div>
+<main tabindex="0" aria-label="PDF 阅读区">
+ <div id="sheet"></div>
+ <div id="status" role="status"><span>正在打开《源泉》…</span><a id="fallback" href="books/fountainhead.pdf">直接打开 PDF 原件</a></div>
+</main>
+<footer>
+ <button id="prev">上一页</button>
+ <form id="jump">
+  <input id="page" aria-label="输入页码并回车跳转" type="number" min="1" max="1197" inputmode="numeric" required value="1">
+  <span>/ 1197</span><button type="submit">跳转</button>
+ </form>
+ <button id="next">下一页</button>
+</footer>
+<script src="fountainhead-data.js"></script>
+<script src="fountainhead-pdf.js"></script>
+</body>
+</html>

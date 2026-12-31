@@ -1,5 +1,6 @@
-const version='thinking-reader-v8'
-const assets=['fountainhead.html','fountainhead.js','fountainhead.css','fountainhead-data.js','cliff-house.svg','wework.html','wework.js','cases.js','wework.css','index.html','./','style.css','app.js','data.js','notes.js','chip.js','tip.js','mobile.js','manifest.webmanifest','book.jpg','tip.png','icon180.png','icon192.png','icon512.png']
+const version='thinking-reader-v9'
+const readerFiles=['books/fountainhead.pdf','vendor/pdfjs/pdf.min.mjs','vendor/pdfjs/pdf.worker.min.mjs']
+const assets=['fountainhead-pdf.html','fountainhead-pdf.css','fountainhead-pdf.js','fountainhead.html','fountainhead.js','fountainhead.css','fountainhead-data.js','cliff-house.svg','wework.html','wework.js','cases.js','wework.css','index.html','./','style.css','app.js','data.js','notes.js','chip.js','tip.js','mobile.js','manifest.webmanifest','book.jpg','tip.png','icon180.png','icon192.png','icon512.png']
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await cache.addAll(assets.map(path=>new Request(path,{cache:'reload'})))
@@ -16,6 +17,20 @@ self.addEventListener('fetch',event=>{
  if(!url.pathname.startsWith(root))return
  const requestPath=url.pathname.slice(root.length)||'./'
  const path=requestPath==='wework'?'wework.html':requestPath==='fountainhead'?'fountainhead.html':requestPath
+ // Only cache the original book and PDF.js when the reader requests them.
+ if(readerFiles.includes(path)){
+  event.respondWith((async()=>{
+   const cache=await caches.open(version)
+   const local=await cache.match(path)
+   if(local)return local
+   const response=await fetch(event.request)
+   if(response.status===200){
+    try{await cache.put(path,response.clone())}catch{/* Reading still works if storage is full. */}
+   }
+   return response
+  })())
+  return
+ }
  if(!assets.includes(path))return
  event.respondWith((async()=>{const cache=await caches.open(version);return await cache.match(path)||fetch(event.request)})())
 })

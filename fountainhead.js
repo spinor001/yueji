@@ -45,7 +45,8 @@ function overview(){
  side.innerHTML=`<b>四部导读</b>${volumes.map(([start,name],v)=>
   `<button onclick="jump(${v})"><em>${['一','二','三','四'][v]}</em>${name}</button>`).join('')}
   <hr><button class="green" onclick="finder('catalog')">${icon('list')}完整章节目录</button>
-  <p class="muted">${edition}</p>`
+  <p class="muted">${edition}</p>
+  <a class="pdf-save" download="源泉.pdf" href="books/fountainhead.pdf">下载原书 PDF（3.74 MB）</a>`
  article.innerHTML=`<div class="opener"><h2>全书导读</h2><div class="meta">二十五周年再版序言　·　四部 59 章</div>
   <p class="lead">${lead}</p></div>`+
   volumes.map(([start,name,question,description],v)=>{
@@ -60,7 +61,7 @@ function readChapter(i){
  article.innerHTML=`<div class="row"><div class="label">${i?partLabel(v)+' · '+volumes[v][1]:'序言'}</div>
  <button class="mark" onclick="mark(${i})"></button></div>
  <h2 class="chapter-title">${title}</h2>
- <div class="meta"><span>${i?'第 '+n+' 章':'再版序言'}</span><span>${range}</span><span>${i+1} / ${chapters.length} 篇</span></div>
+ <div class="meta"><span>${i?'第 '+n+' 章':'再版序言'}</span><a class="pdf-page" href="fountainhead-pdf.html#page=${chapters[i].page}" aria-label="阅读原书，${range}">${range}</a><span>${i+1} / ${chapters.length} 篇</span></div>
  <div class="range" aria-hidden="true"><div style="width:${100*(i+1)/chapters.length}%"></div></div>
  <div class="chapter-text"><p>${story}</p><h3>精读解析</h3><p>${analysis}</p></div>
  <div class="pager">
@@ -163,7 +164,7 @@ function render(first=false){
  if(!valid(i))i=0
  if(t===1)localStorage.fountainheadLast=String(i)
  const last=current()
- $('#read').innerHTML=icon('book')+(last?'继续阅读 · '+chapters[last].part+' '+chapters[last].n+' 章':'开始精读')
+ $('#read').innerHTML=icon('book')+(last?'继续阅读<span class="resume-detail">· '+chapters[last].part+' '+chapters[last].n+' 章</span>':'开始精读')
  $('#read').onclick=()=>go(1,last)
  $('nav div').innerHTML=tabs.map((s,j)=>
   `<button ${t===j?'class="active" aria-current="page"':''} onclick="go(${j},${j===1?last:0})">${icon(tabIcons[j])}${s}</button>`).join('')

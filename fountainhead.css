@@ -110,3 +110,23 @@ button:focus-visible,.shelf a:focus-visible{outline:2px solid #7db835;outline-of
  #parts button{font-size:13px;padding:4px 6px}
 }
 aside svg,article button svg{width:19px;height:19px}
+.actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.actions .catalog{margin:0}
+.pdf-open{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#fff;padding:10px 15px;border-radius:7px;border:1px solid #819090;background:#0c1110ba;font-size:15px}
+.pdf-open:hover,.pdf-open:focus-visible{border-color:#b1f65a;color:#b1f65a}
+.pdf-page,.pdf-save{font-size:14px;color:#476d17;text-underline-offset:4px;font-weight:600}
+.pdf-page:hover,.pdf-save:hover{color:#213909}
+@media(max-width:960px){.actions{gap:12px}.actions .catalog{padding-inline:5px;background:#0c1110d9}}
+@media(max-width:760px){.actions{gap:14px}.pdf-open{font-size:14px;padding:8px 12px}.actions .catalog{padding-inline:0}}
+@media(max-width:570px){
+ .actions .resume-detail{display:none}
+ .actions{width:fit-content;max-width:100%;gap:8px 14px}
+ .actions #read{padding-inline:13px}
+ .actions .catalog{color:#ffda99}
+ .pdf-open{padding:8px 10px}
+}
+@media(max-width:370px){
+ .actions{gap:8px 11px}
+ .pdf-open svg{display:none}
+ .actions #read{padding-inline:9px;gap:4px}
+}
