@@ -4,7 +4,7 @@
 
 - [《思维机器》](https://yueji.spinor4d.com/) 包含引言与 23 章精读、黄仁勋的人生与财富曲线、英伟达发展历程和管理战略。
 - [《亿万负翁》](https://yueji.spinor4d.com/wework.html) 包含序言和 24 章公开资料导读、AI 与具身智能对照和巡检测算。来源与资料边界见书内「来源」。
-- [《源泉》](https://yueji.spinor4d.com/fountainhead.html) 包含二十五周年再版序言、四部 59 章原创精读、人物关系和建筑线索。可按人物、关键词或 PDF 页码查找章节，支持续读与 Markdown 导出。页码按重庆出版社 1197 页电子版计，网站不提供原书全文。
+- [《源泉》](https://yueji.spinor4d.com/fountainhead.html) 包含二十五周年再版序言、四部 59 章原创精读、人物关系和建筑线索。可按人物、关键词或 PDF 页码查找章节，支持续读与 Markdown 导出。[在线阅读原书 PDF](https://yueji.spinor4d.com/fountainhead-pdf.html) 或[下载原文件](https://yueji.spinor4d.com/books/fountainhead.pdf)。点击章节页码即可打开对应原文，页码按重庆出版社 1197 页电子版计。
 
 现有 v1.0.0 安装包为《思维机器》单书版，收录全书总结、引言与 23 章解析、黄仁勋的人生与财富曲线、英伟达发展历程和管理战略。支持连续阅读、搜索、收藏、划线、批注与 Markdown 导出。
 
@@ -52,7 +52,9 @@
 
 ## 开发与校验
 
-`www/` 是共享网页及离线资源，`android/` 是 Android 外壳和图标。仓库不包含签名私钥、用户笔记或原书 PDF。
+`www/` 是共享网页及离线资源，`android/` 是 Android 外壳和图标。仓库不包含签名私钥或用户笔记。
+
+《源泉》原文件位于 `www/books/fountainhead.pdf`。原书阅读器使用本地 [PDF.js](https://github.com/mozilla/pdf.js) 5.6.205（[Apache 2.0](www/vendor/pdfjs/LICENSE.txt)）。原书与阅读器依赖按需加载，PDF 页码与精读进度各自保存在当前浏览器。
 
 在 Linux 上，把发行页中的 APK 和 SHA256SUMS 下载到同一目录，运行 `sha256sum -c SHA256SUMS` 可校验文件完整性。
 
