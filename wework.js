@@ -80,11 +80,11 @@ function compute(){
 }
 function notebook(){return '<h2>我的笔记</h2><p class="note">本书的笔记和收藏只保存在当前浏览器。导出包含全部章节导读、行业分析和个人摘记。</p><textarea aria-label="全书摘记" placeholder="记录你的判断与现场数据…" id="journal"></textarea><p><button class="start" onclick="download()">导出 Markdown</button></p><div id="clips"></div>'}
 function download(){
- const md=['# 亿万负翁 · 悦己读书笔记',scope,...cases.map((c,i)=>'## '+title(i)+(saved.has(i)?' ★':'')+'\n\n'+[c[1],c[2],commentary[i],...c.slice(3)].map((v,j)=>['','','读到这里　','AI 产品　','具身智能　','复盘问题　'][j]+v).join('\n\n')),...studies.map(s=>'## '+s.slice(0,4).join('\n\n')),'## 资料来源',...sources.map(s=>s.join('　')),...exportClips(),'## 全书摘记',localStorage.weworkJournal||''].join('\n\n')
+ const md=['# 亿万负翁 · 体验此生读书笔记',scope,...cases.map((c,i)=>'## '+title(i)+(saved.has(i)?' ★':'')+'\n\n'+[c[1],c[2],commentary[i],...c.slice(3)].map((v,j)=>['','','读到这里　','AI 产品　','具身智能　','复盘问题　'][j]+v).join('\n\n')),...studies.map(s=>'## '+s.slice(0,4).join('\n\n')),'## 资料来源',...sources.map(s=>s.join('　')),...exportClips(),'## 全书摘记',localStorage.weworkJournal||''].join('\n\n')
  if(window.webkit?.messageHandlers?.saveMarkdown)return window.webkit.messageHandlers.saveMarkdown.postMessage(md)
  if(window.ReaderAndroid)return window.ReaderAndroid.exportNotes(md)
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));a.download='亿万负翁-悦己.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)
+ a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));a.download='亿万负翁-体验此生.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)
 }
 function refs(){
  return `<h2>版本与资料说明</h2><p>里夫斯·维德曼著，英文版 2020 年出版。简体版由北京联合出版有限公司于 2022 年出版，ISBN 9787559658111。</p><p>${scope}</p>
@@ -113,7 +113,7 @@ function render(first=false){
  (t===1?cases.map((c,j)=>`<button class="${j===i?'on':''}" onclick="go(1,${j})"><em>${num(j)}</em>${c[0]}</button>`).join(''):'<button onclick="finder(false)">查看全书目录 →</button>'+studies.map((s,j)=>`<button onclick="go(2,${j})">${s[0].split('｜')[0]} →</button>`).join('')+'<hr><button onclick="go(3)">巡检成本测算 →</button>')
  if(t===3){$('.calc').oninput=compute;compute()}
  if(t===4){$('#journal').value=localStorage.weworkJournal||'';$('#journal').oninput=e=>localStorage.weworkJournal=e.target.value}
- document.title=(t===1?title(i):tabs[t])+' · 亿万负翁 · 悦己'
+ document.title=(t===1?title(i):tabs[t])+' · 亿万负翁 · 体验此生'
  if(!first||location.hash){
  const dest=t===2&&studies[i]&&i?$('#study'+i):$('main')
  scrollTo(0,scrollY+dest.getBoundingClientRect().top-$('nav').offsetHeight-8)
