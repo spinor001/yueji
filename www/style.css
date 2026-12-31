@@ -116,4 +116,14 @@ nav{clip-path:inset(0 47px 0 0)}
 .shelf .wrap{display:flex;gap:32px}
 .shelf a{font-size:15px;line-height:46px;text-decoration:none;color:inherit;border-bottom:2px solid transparent}
 .shelf a:hover,.shelf a[aria-current]{color:#b1f65a;border-color:currentColor}
-.shelf sup{font-size:10px;color:#111;background:#b1f65a;border-radius:3px;padding:1px 4px}
+.shelf sup{font-size:12px;line-height:1.4;display:inline-block;vertical-align:middle;color:#111;background:#b1f65a;border-radius:3px;padding:1px 4px}
+.shelf a{white-space:nowrap}
+@media(max-width:480px){
+ .shelf .wrap{justify-content:space-between;gap:6px}
+ .shelf a{font-size:14px;line-height:44px}
+}
+@media(max-width:350px){
+ .shelf .wrap{width:94%}
+ .shelf sup{display:none}
+}
+@media(max-width:370px){.top strong svg{width:22px}.top strong{gap:5px}}

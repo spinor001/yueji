@@ -1,0 +1,112 @@
+.hero{background:#0c1110}
+.house{position:absolute;right:calc(50% - 50vw);top:0;object-fit:cover;object-position:52% 15%;width:min(72vw,915px);height:100%;mask-image:linear-gradient(to right,transparent,#000 31%)}
+@media(min-width:1550px){.house{right:-210px;mask-image:linear-gradient(to right,transparent,#000 29%,#000 85%,transparent)}}
+small,.catalog{color:#ffda99}
+.catalog{margin-left:20px;padding:10px 0;font-size:15px}
+.catalog:hover{color:#fff4dc}
+h1{letter-spacing:.1em}
+.top button,.start,.catalog{white-space:nowrap}
+.top button{min-height:42px}
+nav .wrap{justify-content:space-between;max-width:900px;margin-left:max(5.5%,50vw - 560px);gap:18px}
+nav svg,.top button svg,.start svg,.mark svg{width:19px;height:19px}
+main.wrap{min-height:calc(100dvh - 70px);padding-top:40px}
+section[id]{scroll-margin:100px}
+aside{position:sticky;top:90px;max-height:calc(100dvh - 114px);overflow:auto;scrollbar-width:thin}
+aside button{align-items:baseline;gap:10px}
+aside .part{border-top:1px solid #dce4d7;padding:17px 0 6px;margin-top:12px;color:#505e4b;font-weight:650;font-size:14px}
+aside .on{background:#e6f2d9;border-radius:5px}
+aside button em{padding-left:3px}
+aside .muted{line-height:1.8}
+aside p{margin:6px 0}
+.row .label{margin:0;letter-spacing:1px;font:600 14px/1.6 system-ui,sans-serif}
+.mark{align-self:center;min-height:44px;color:#486a24;font-size:15px}
+.mark[aria-pressed=true] svg{fill:#8fc942}
+.meta{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:#657064}
+.range{height:4px;background:#e9eee4;border-radius:3px;margin:14px 0 24px}
+.range div{background:#86bc46;height:100%;border-radius:3px}
+.pager,.refs,#parts{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pager{justify-content:space-between;padding-top:24px;margin-top:30px;border-top:1px solid #dce4d7}
+.pager button,.refs button,#parts button{min-height:40px;font-size:14px;color:#446919;border:1px solid #cad7bf;border-radius:6px;padding:6px 14px}
+.pager button:hover,.refs button:hover,#parts button:hover,#parts [aria-pressed=true]{background:#ecf5df}
+.pager .next{background:#b0f75a;color:#10200a;border-color:transparent;font-weight:650}
+.refs{gap:8px}
+.refs button{min-height:36px;padding:5px 10px}
+.chapter-title{margin-top:6px}
+.chapter-text p{font-size:18px;line-height:2.1}
+.opener{padding-bottom:12px}
+.opener .meta{margin:0 0 20px}
+.opener h2{margin-bottom:12px}
+.essay{padding:28px 0;border-top:1px solid #dce4d7}
+.essay h3{margin:0 0 9px}
+.essay .label{margin-bottom:5px;letter-spacing:1px;font:600 14px/1.6 system-ui,sans-serif}
+#journal{min-height:195px;display:block;margin:10px 0 16px;resize:vertical}
+#find{max-height:84dvh;width:min(540px,94vw);padding:0;overflow:hidden;color:inherit}
+#find[open]{display:flex;flex-direction:column}
+#find h2{margin:24px 26px 18px;font-size:24px}
+#find form{position:absolute;right:18px;top:17px}
+#find form button{width:38px;height:38px;justify-content:center}
+#find input{width:calc(100% - 52px);margin:0 26px 10px;flex:none}
+#results{overflow:auto;padding:0 26px 22px;overscroll-behavior:contain}
+.hit{display:block}
+.hit span{display:block;font-size:14px;color:#536348;margin-bottom:3px}
+#parts{gap:8px;margin:0 26px 12px}
+#parts button{padding:5px 10px}
+button:focus-visible,.shelf a:focus-visible{outline:2px solid #7db835;outline-offset:3px}
+@media(max-width:960px){
+ nav .wrap{padding:0;width:89%}
+ .house{right:-16vw;width:85vw;mask-image:linear-gradient(to right,transparent 8%,#000 49%)}
+ .intro{background:none}
+ main.wrap{gap:5%}
+}
+@media(max-width:760px){
+ .top strong{font-size:17px;gap:6px}
+ .top div{gap:14px}
+ .top button svg{display:none}
+ .house{width:min(118vw,730px);right:-18%;height:100%;object-position:49% 24%;mask-image:linear-gradient(to right,transparent 28%,#000 76%)}
+ .intro{padding:34px 0 36px}
+ .sub{font-size:17px}
+ nav .wrap{margin:auto;gap:0;width:92%}
+ nav button{gap:5px;justify-content:center;min-height:52px}
+ main.wrap{padding:26px 0 68px;min-height:calc(100dvh - 52px)}
+ aside{position:static;max-height:none}
+ main.has-chapter aside{display:none}
+ .chapter-text p{font-size:17px;line-height:2}
+ .row .label{letter-spacing:0;font-size:14px}
+ .mark{font-size:14px;gap:5px;padding:4px 0}
+ .essay{padding:23px 0}
+ .pager button{padding:7px 11px}
+ .catalog{font-size:14px;margin-left:15px}
+ section[id]{scroll-margin-top:72px}
+}
+@media(min-width:571px) and (max-width:800px){
+ .catalog{padding:8px 12px;margin-left:10px;border-radius:6px;background:#0c1110db}
+}
+@media(max-width:570px){
+ .house{width:112vw;right:-12vw;top:auto;bottom:0;height:auto;mask-image:linear-gradient(to bottom,transparent,#000 27%)}
+ .intro{padding:28px 0 61vw}
+ h1{font-size:54px;margin:8px 0}
+ .author{margin:8px 0 10px;font-size:14px}
+ .top strong svg{width:24px}
+ .top div{gap:11px}
+ .top button{font-size:14px}
+ nav button{font-size:14px}
+ nav button svg{display:none}
+ #parts{margin:0 16px 12px;gap:6px}
+ #parts button{padding:4px 8px}
+ #find input{width:calc(100% - 32px);margin:0 16px 12px}
+ #find h2{margin:20px 16px 14px}
+ #results{padding:0 16px 12px}
+}
+@media(max-width:370px){
+ nav button{gap:0}
+ nav .wrap{width:96%;gap:0;padding:0}
+ .top strong svg{display:none}
+ .top div{gap:8px}
+ .top{width:94%}
+ .row .label{font-size:13px}
+ .pager{gap:5px}
+ .pager button{padding:6px 9px}
+ .catalog{margin-left:8px}
+ #parts button{font-size:13px;padding:4px 6px}
+}
+aside svg,article button svg{width:19px;height:19px}

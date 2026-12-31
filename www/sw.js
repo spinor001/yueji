@@ -1,5 +1,5 @@
-const version='thinking-reader-v7'
-const assets=['wework.html','wework.js','cases.js','wework.css','index.html','./','style.css','app.js','data.js','notes.js','chip.js','tip.js','mobile.js','manifest.webmanifest','book.jpg','tip.png','icon180.png','icon192.png','icon512.png']
+const version='thinking-reader-v8'
+const assets=['fountainhead.html','fountainhead.js','fountainhead.css','fountainhead-data.js','cliff-house.svg','wework.html','wework.js','cases.js','wework.css','index.html','./','style.css','app.js','data.js','notes.js','chip.js','tip.js','mobile.js','manifest.webmanifest','book.jpg','tip.png','icon180.png','icon192.png','icon512.png']
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await cache.addAll(assets.map(path=>new Request(path,{cache:'reload'})))
@@ -15,7 +15,7 @@ self.addEventListener('fetch',event=>{
  const root=new URL(self.registration.scope).pathname
  if(!url.pathname.startsWith(root))return
  const requestPath=url.pathname.slice(root.length)||'./'
- const path=requestPath==='wework'?'wework.html':requestPath
+ const path=requestPath==='wework'?'wework.html':requestPath==='fountainhead'?'fountainhead.html':requestPath
  if(!assets.includes(path))return
  event.respondWith((async()=>{const cache=await caches.open(version);return await cache.match(path)||fetch(event.request)})())
 })
